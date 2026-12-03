@@ -14,7 +14,8 @@
      Each cluster: id, name, sub, read, steal[], heading (CSS font
      shorthand for the cluster's own lettering), color, tilt (deg).
      Each item: t = title, by = credit, k = kind, img = image URL,
-     src = page it came from.
+     src = page it came from. Optional: round (2 = "new" badge),
+     more[] = {t, url} links. A cluster's leads[] = {t, url, why}.
      ============================================================ -->
 <script type="application/json" id="board-data">
 {
@@ -23,7 +24,7 @@
   "title_em": "attendance mandatory",
   "intro": "Three worlds for a venture brand that coordinates capital into the world's most important companies: the 1960s annual report that says who we are, the Flying Circus that keeps us from taking it too seriously, and the office memo where the word \"mandatory\" was born. Every tile opens its source. Reading it all is, naturally, mandatory.",
   "fonts": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Rye&family=Special+Elite&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap",
-  "footer": "Reference only. Every image belongs to its credited maker and links to its source; nothing here is cleared for use in the final brand. The exceptions are the public-domain items (the Victorian and earlier engravings, the Library of Congress items marked \"no known restrictions\", the Bronzino), which could be cut up and used, Gilliam-style, once each one's status is confirmed at its source. Tiles credited to Michael's 2021 reference folder are copies of images saved from the web without a recorded source, and are reference only. The interior spreads (Utah Construction 1963, Central Airlines 1958 and 1966, Bell Telephone of Canada 1960, Northwest Airlines 1960) are cropped from scans on the Internet Archive and Wikimedia Commons. Facing pages from single-page scans were joined into spreads for this board.",
+  "footer": "Reference only. Every image belongs to its credited maker and links to its source; nothing here is cleared for use in the final brand. The exceptions are the public-domain items (the Victorian and earlier engravings, the Library of Congress items marked \"no known restrictions\", the Bronzino), which could be cut up and used, Gilliam-style, once each one's status is confirmed at its source. Tiles credited to Michael's 2021 reference folder are copies of images saved from the web without a recorded source, and are reference only. The interior spreads (Utah Construction 1963, Central Airlines 1958 and 1966, Bell Telephone of Canada 1960, Northwest Airlines 1960) are cropped from scans on the Internet Archive and Wikimedia Commons. Facing pages from single-page scans were joined into spreads for this board. Round 2 images (marked \"new\") were added on 3 December 2026 and are reference only until their rights are checked one by one.",
   "clusters": [
     {
       "id": "annual-report",
@@ -42,6 +43,288 @@
       "color": "#efe6d2",
       "tilt": 0,
       "items": [
+        {
+          "t": "1956 Financial Folio: overlapping inks as a chart",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "cover",
+          "img": "refs/general-dynamics-1956-financial-folio.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n22/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            },
+            {
+              "t": "More Nitsche",
+              "url": "https://designreviewed.com/designer/erik-nitsche/"
+            }
+          ]
+        },
+        {
+          "t": "General Dynamics 1956: the cover",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "cover",
+          "img": "refs/general-dynamics-1956-cover.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n1/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            },
+            {
+              "t": "More company reports (Alberta)",
+              "url": "https://archive.org/details/larc"
+            }
+          ]
+        },
+        {
+          "t": "Net earnings and net sales, one ink each",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "spread",
+          "img": "refs/general-dynamics-1956-earnings-sales-spread.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n29/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            }
+          ]
+        },
+        {
+          "t": "Charts in blue and gold",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "spread",
+          "img": "refs/general-dynamics-1956-charts-spread.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n25/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            }
+          ]
+        },
+        {
+          "t": "Astronautics: a photo facing quiet text",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "spread",
+          "img": "refs/general-dynamics-1956-astronautics-spread.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n19/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            }
+          ]
+        },
+        {
+          "t": "B-58: silhouette facing full-page photo",
+          "by": "General Dynamics 1956 annual report · University of Alberta / Internet Archive",
+          "k": "spread",
+          "img": "refs/general-dynamics-1956-b58-spread.jpg",
+          "src": "https://archive.org/details/Gene1317_1956/page/n17/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/Gene1317_1956"
+            }
+          ]
+        },
+        {
+          "t": "Dynamic America: stripes, arrow, one red block",
+          "by": "Erik Nitsche, 1960 · Design Reviewed",
+          "k": "print",
+          "img": "https://designreviewed.com/wp-content/uploads/2026/09/Dynamic-America-A-History-of-General-Dynamics-Corporation-and-Its-Predecessor-Companies-1960.-Book-designed-by-Erik-Nitsche--1600x1600.webp",
+          "src": "https://designreviewed.com/artefacts/dynamic-america-a-history-of-general-dynamics-corporation-and-its-predecessor-companies-1960/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More Nitsche",
+              "url": "https://designreviewed.com/designer/erik-nitsche/"
+            }
+          ]
+        },
+        {
+          "t": "Fortune, February 1954",
+          "by": "Cover by Erik Nitsche · Design Reviewed",
+          "k": "print",
+          "img": "https://designreviewed.com/wp-content/uploads/2021/09/Fortune-magazine-Vol.-49-No.-2-1954.-Cover-design-by-Erik-Nitsche-1024x1024.jpg",
+          "src": "https://designreviewed.com/artefacts/fortune-magazine-vol-49-no-2-1954/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More Nitsche",
+              "url": "https://designreviewed.com/designer/erik-nitsche/"
+            }
+          ]
+        },
+        {
+          "t": "Gebrauchsgraphik 4, 1956",
+          "by": "Cover by Erik Nitsche · Design Reviewed",
+          "k": "print",
+          "img": "https://designreviewed.com/wp-content/uploads/2021/03/1956-Gebrauchsgraphik-4-1024x1024.jpg",
+          "src": "https://designreviewed.com/artefacts/gebrauchsgraphik-4-1956-cover-design-by-eric-nitsche/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More Nitsche",
+              "url": "https://designreviewed.com/designer/erik-nitsche/"
+            }
+          ]
+        },
+        {
+          "t": "Gebrauchsgraphik 6, 1961",
+          "by": "Listed under Erik Nitsche · Design Reviewed",
+          "k": "print",
+          "img": "https://designreviewed.com/wp-content/uploads/2021/03/1961-gebrauchsgraphik-6-1024x1024.jpg",
+          "src": "https://designreviewed.com/artefacts/gebrauchsgraphik-6-1961/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More Nitsche",
+              "url": "https://designreviewed.com/designer/erik-nitsche/"
+            }
+          ]
+        },
+        {
+          "t": "The expense dollar, cut up",
+          "by": "Central Airlines 1964 annual report · Internet Archive",
+          "k": "spread",
+          "img": "refs/central-airlines-1964-coin-spread.jpg",
+          "src": "https://archive.org/details/central-airlines-annual-report-1964/page/n5/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/central-airlines-annual-report-1964"
+            }
+          ]
+        },
+        {
+          "t": "Annual Report 1961: grey slab type, red bar",
+          "by": "Central Airlines 1961 annual report · Internet Archive",
+          "k": "cover",
+          "img": "refs/central-airlines-1961-cover.jpg",
+          "src": "https://archive.org/details/central-airlines-annual-report-1961/page/n0/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/central-airlines-annual-report-1961"
+            }
+          ]
+        },
+        {
+          "t": "Red bars with little drawings on top",
+          "by": "Central Airlines 1961 annual report · Internet Archive",
+          "k": "spread",
+          "img": "refs/central-airlines-1961-charts-spread.jpg",
+          "src": "https://archive.org/details/central-airlines-annual-report-1961/page/n5/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/central-airlines-annual-report-1961"
+            }
+          ]
+        },
+        {
+          "t": "The auditor's report, floating in clouds",
+          "by": "Trans-Canada Air Lines 1959 · McGill Library / Internet Archive",
+          "k": "print",
+          "img": "refs/trans-canada-1959-auditors-report.jpg",
+          "src": "https://archive.org/details/McGillLibrary-636045-50033/page/n22/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/McGillLibrary-636045-50033"
+            },
+            {
+              "t": "More McGill reports",
+              "url": "https://archive.org/search?query=identifier%3AMcGillLibrary*+annual+report"
+            }
+          ]
+        },
+        {
+          "t": "TCA in Pictures: photo grid with color blocks",
+          "by": "Trans-Canada Air Lines 1959 · McGill Library / Internet Archive",
+          "k": "spread",
+          "img": "refs/trans-canada-1959-pictures-spread.jpg",
+          "src": "https://archive.org/details/McGillLibrary-636045-50033/page/n27/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/McGillLibrary-636045-50033"
+            }
+          ]
+        },
+        {
+          "t": "Profile of personal income, 1934",
+          "by": "Otto Neurath, Modern Man in the Making, 1939 · Internet Archive",
+          "k": "chart",
+          "img": "refs/neurath-1939-personal-income.jpg",
+          "src": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939/page/n96/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939"
+            }
+          ]
+        },
+        {
+          "t": "Horse-power, counted in horses",
+          "by": "Otto Neurath, Modern Man in the Making, 1939 · Internet Archive",
+          "k": "chart",
+          "img": "refs/neurath-1939-horse-power.jpg",
+          "src": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939/page/n54/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939"
+            }
+          ]
+        },
+        {
+          "t": "Silhouette of a town",
+          "by": "Otto Neurath, Modern Man in the Making, 1939 · Internet Archive",
+          "k": "chart",
+          "img": "refs/neurath-1939-town-silhouettes.jpg",
+          "src": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939/page/n129/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939"
+            },
+            {
+              "t": "Neurath on picture language",
+              "url": "https://archive.org/details/internationalpic00neur"
+            }
+          ]
+        },
+        {
+          "t": "Hands: Institute of Design brochure",
+          "by": "Morton Goldsholl, 1957 · Chicago Design Archive",
+          "k": "print",
+          "img": "refs/goldsholl-institute-of-design-brochure-1957.jpg",
+          "src": "https://chicagodesignarchive.org/project/5a-19",
+          "round": 2,
+          "more": [
+            {
+              "t": "All Goldsholl",
+              "url": "https://chicagodesignarchive.org/designer/morton-goldsholl"
+            }
+          ]
+        },
         {
           "t": "Atoms for Peace",
           "by": "Erik Nitsche for General Dynamics, 1955 · MoMA",
@@ -266,6 +549,53 @@
           "img": "refs/utah-construction-1963-tower-crane-spread.jpg",
           "src": "https://archive.org/details/utah-construction-company-annualreport_1963"
         }
+      ],
+      "leads": [
+        {
+          "t": "General Dynamics 1956, all pages",
+          "url": "https://archive.org/details/Gene1317_1956",
+          "why": "The template the narrative names. Start here."
+        },
+        {
+          "t": "General Dynamics reports, search",
+          "url": "https://archive.org/search?query=creator%3A%22General+Dynamics+Corporation%22",
+          "why": "Look for other years."
+        },
+        {
+          "t": "University of Alberta company reports",
+          "url": "https://archive.org/details/larc",
+          "why": "The collection the 1956 report came from."
+        },
+        {
+          "t": "McGill company reports",
+          "url": "https://archive.org/search?query=identifier%3AMcGillLibrary*+annual+report",
+          "why": "Canadian airlines, telephones, mines, tobacco."
+        },
+        {
+          "t": "General Dynamics News, 1961",
+          "url": "https://archive.org/details/1961generaldynamicsnews",
+          "why": "The staff newspaper."
+        },
+        {
+          "t": "Nitsche's General Dynamics work (PDF)",
+          "url": "https://static1.squarespace.com/static/5e68e6f8d34bcf00a52fd5a6/t/67c7219b9413d90fd0fcf47d/1741103517264/MCB+Erik+Nitsche.pdf",
+          "why": "Essay from the Merrill C. Berman Collection."
+        },
+        {
+          "t": "General Dynamics posters",
+          "url": "https://www.galerie123.com/en/selections/4/general-dynamics/",
+          "why": "Poster gallery; a source already on the board."
+        },
+        {
+          "t": "Ladislav Sutnar, Eye magazine",
+          "url": "https://www.eyemagazine.com/feature/article/sutnar",
+          "why": "Next designer to try: catalogs and double-page layouts."
+        },
+        {
+          "t": "Neurath, International Picture Language",
+          "url": "https://archive.org/details/internationalpic00neur",
+          "why": "The rules behind the picture charts."
+        }
       ]
     },
     {
@@ -284,6 +614,234 @@
       "color": "#c9a24a",
       "tilt": -2,
       "items": [
+        {
+          "t": "IBM 1958 Annual Report (a parody)",
+          "by": "Stanford Chaparral, 1959 · Internet Archive",
+          "k": "cover",
+          "img": "refs/ibm-parody-1958-cover.jpg",
+          "src": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody/page/n0/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody"
+            },
+            {
+              "t": "Same archive: office machines",
+              "url": "https://archive.org/details/wicharytypewriter"
+            }
+          ]
+        },
+        {
+          "t": "Parody: officers and letter to stockholders",
+          "by": "Stanford Chaparral, 1959 · Internet Archive",
+          "k": "spread",
+          "img": "refs/ibm-parody-1958-officers-letter-spread.jpg",
+          "src": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody/page/n1/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody"
+            }
+          ]
+        },
+        {
+          "t": "Parody: new developments",
+          "by": "Stanford Chaparral, 1959 · Internet Archive",
+          "k": "spread",
+          "img": "refs/ibm-parody-1958-photos-spread.jpg",
+          "src": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody/page/n3/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody"
+            }
+          ]
+        },
+        {
+          "t": "Parody: the balance sheet",
+          "by": "Stanford Chaparral, 1959 · Internet Archive",
+          "k": "spread",
+          "img": "refs/ibm-parody-1958-balance-sheet-spread.jpg",
+          "src": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody/page/n5/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody"
+            }
+          ]
+        },
+        {
+          "t": "Wall Street bubbles: always the same",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/25500/25531r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2010651412/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Wall+Street+bubbles"
+            }
+          ]
+        },
+        {
+          "t": "The greatest juggling act on earth",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/26100/26138r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2011645982/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Puck+Morgan"
+            }
+          ]
+        },
+        {
+          "t": "Investors beware!",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/25500/25517r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2010651398/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Puck+speculation"
+            }
+          ]
+        },
+        {
+          "t": "Another air-ship failure",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/25800/25842r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2011645526/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Puck+airship"
+            }
+          ]
+        },
+        {
+          "t": "Jack and the Wall Street giants",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/25800/25813r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2010652337/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Puck+Wall+Street"
+            }
+          ]
+        },
+        {
+          "t": "The moths and the candle",
+          "by": "Puck magazine · Library of Congress",
+          "k": "print",
+          "img": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/28400/28469r.jpg",
+          "src": "https://www.loc.gov/pictures/item/2012645645/",
+          "round": 2,
+          "more": [
+            {
+              "t": "More like this",
+              "url": "https://www.loc.gov/pictures/search/?q=Puck+Wall+Street"
+            }
+          ]
+        },
+        {
+          "t": "The golden calf, carried on a strongbox",
+          "by": "Grandville, Un autre monde, 1844 · Internet Archive",
+          "k": "engraving",
+          "img": "refs/grandville-golden-calf.jpg",
+          "src": "https://archive.org/details/unautremondetran00gran/page/n314/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/unautremondetran00gran"
+            }
+          ]
+        },
+        {
+          "t": "Another Icarus",
+          "by": "Grandville, Un autre monde, 1844 · Internet Archive",
+          "k": "engraving",
+          "img": "refs/grandville-another-icarus.jpg",
+          "src": "https://archive.org/details/unautremondetran00gran/page/n178/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/unautremondetran00gran"
+            }
+          ]
+        },
+        {
+          "t": "Great men on a merry-go-round",
+          "by": "Grandville, Un autre monde, 1844 · Internet Archive",
+          "k": "engraving",
+          "img": "refs/grandville-merry-go-round.jpg",
+          "src": "https://archive.org/details/unautremondetran00gran/page/n282/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/unautremondetran00gran"
+            }
+          ]
+        },
+        {
+          "t": "Pocket watch spilling its tape",
+          "by": "Morton Goldsholl, 1964 · Chicago Design Archive",
+          "k": "print",
+          "img": "refs/goldsholl-27-chicago-designers-1964.jpg",
+          "src": "https://chicagodesignarchive.org/project/16e-63",
+          "round": 2,
+          "more": [
+            {
+              "t": "All Goldsholl",
+              "url": "https://chicagodesignarchive.org/designer/morton-goldsholl"
+            }
+          ]
+        },
+        {
+          "t": "Habit: a clockwork figure, rubber-stamped",
+          "by": "Morton Goldsholl, 1989 · Chicago Design Archive",
+          "k": "print",
+          "img": "refs/goldsholl-habit.jpg",
+          "src": "https://chicagodesignarchive.org/project/3a-52",
+          "round": 2,
+          "more": [
+            {
+              "t": "All Goldsholl",
+              "url": "https://chicagodesignarchive.org/designer/morton-goldsholl"
+            }
+          ]
+        },
+        {
+          "t": "The toast pops out before it burns",
+          "by": "Marie Neurath, Machines Which Seem to Think, 1954 · Internet Archive",
+          "k": "spread",
+          "img": "refs/marie-neurath-1954-toast-spread.jpg",
+          "src": "https://archive.org/details/marie-neurath-machines-which-seem-to-think/page/n15/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/marie-neurath-machines-which-seem-to-think"
+            }
+          ]
+        },
         {
           "t": "Cut-out animation collage (fish, head, nest)",
           "by": "Terry Gilliam · via Pixartprinting (reference only)",
@@ -389,6 +947,43 @@
           "img": "refs/forum-building-market-collage.jpg",
           "src": "refs/forum-building-market-collage.jpg"
         }
+      ],
+      "leads": [
+        {
+          "t": "The whole IBM parody",
+          "url": "https://archive.org/details/ibm-1958-annual-report-a-stanford-chaparral-parody",
+          "why": "A joke told in a straight annual-report layout. Read the letter and notes."
+        },
+        {
+          "t": "Un autre monde, whole book",
+          "url": "https://archive.org/details/unautremondetran00gran",
+          "why": "About 390 pages of Grandville."
+        },
+        {
+          "t": "Puck and Wall Street",
+          "url": "https://www.loc.gov/pictures/search/?q=Puck+Wall+Street",
+          "why": "Money cartoons. Check rights on each item page."
+        },
+        {
+          "t": "Robida, War in the Twentieth Century, 1887",
+          "url": "https://archive.org/details/laguerreauvingtiemesiecle...robidaalbertbpt6k3120885",
+          "why": "Flying machines, drawn loosely."
+        },
+        {
+          "t": "Max Ernst",
+          "url": "https://www.lambiek.net/artists/e/ernst_max.htm",
+          "why": "Made collages from engravings before Gilliam."
+        },
+        {
+          "t": "Gilliam explains his cut-outs",
+          "url": "https://www.openculture.com/2014/07/terry-gilliam-reveals-the-secrets-of-monty-python-animations.html",
+          "why": "His 1974 how-to."
+        },
+        {
+          "t": "How to Lie with Statistics",
+          "url": "https://archive.org/details/howtoliewithstat00huff",
+          "why": "1954 book of joke charts; may need a free loan."
+        }
       ]
     },
     {
@@ -407,6 +1002,106 @@
       "color": "#d8412f",
       "tilt": 1,
       "items": [
+        {
+          "t": "A real CIA memo: enforcement of parking rules",
+          "by": "CIA, 1964, released copy · Internet Archive",
+          "k": "memo",
+          "img": "refs/cia-parking-enforcement-1964.jpg",
+          "src": "https://archive.org/details/CIA-RDP85-00988R000600030032-9",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read it",
+              "url": "https://archive.org/details/CIA-RDP85-00988R000600030032-9"
+            },
+            {
+              "t": "More CIA office memos",
+              "url": "https://archive.org/search?query=CIA+Reading+Room+parking+memorandum"
+            }
+          ]
+        },
+        {
+          "t": "A real CIA memo: request for a typewriter",
+          "by": "CIA, 1956, released copy · Internet Archive",
+          "k": "memo",
+          "img": "refs/cia-typewriter-request-1956.jpg",
+          "src": "https://archive.org/details/CIA-RDP57-00011A001000160131-4",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read it",
+              "url": "https://archive.org/details/CIA-RDP57-00011A001000160131-4"
+            },
+            {
+              "t": "More CIA office memos",
+              "url": "https://archive.org/search?query=CIA+Reading+Room+parking+memorandum"
+            }
+          ]
+        },
+        {
+          "t": "Typewriter faces, compared",
+          "by": "Olivetti Underwood type styles brochure · Internet Archive",
+          "k": "type",
+          "img": "refs/olivetti-underwood-type-styles.jpg",
+          "src": "https://archive.org/details/olivetti-underwood-typewriter-products-type-styles-brochure/page/n4/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/olivetti-underwood-typewriter-products-type-styles-brochure"
+            },
+            {
+              "t": "IBM Selectric type",
+              "url": "https://archive.org/details/TNM_IBM_Selectric_Typewriter_elements_character_c_20171109_0135"
+            }
+          ]
+        },
+        {
+          "t": "Olivetti Underwood: the cover",
+          "by": "Olivetti Underwood type styles brochure · Internet Archive",
+          "k": "cover",
+          "img": "refs/olivetti-underwood-type-styles-cover.jpg",
+          "src": "https://archive.org/details/olivetti-underwood-typewriter-products-type-styles-brochure/page/n0/mode/2up",
+          "round": 2,
+          "more": [
+            {
+              "t": "Read the whole thing",
+              "url": "https://archive.org/details/olivetti-underwood-typewriter-products-type-styles-brochure"
+            },
+            {
+              "t": "More typewriter print",
+              "url": "https://archive.org/details/wicharytypewriter"
+            }
+          ]
+        },
+        {
+          "t": "Goldsholl's own page: a head full of lines",
+          "by": "Morton Goldsholl, 1950 · Chicago Design Archive",
+          "k": "print",
+          "img": "refs/goldsholl-27-chicago-designers-1950.jpg",
+          "src": "https://chicagodesignarchive.org/project/5b-14",
+          "round": 2,
+          "more": [
+            {
+              "t": "All Goldsholl",
+              "url": "https://chicagodesignarchive.org/designer/morton-goldsholl"
+            }
+          ]
+        },
+        {
+          "t": "Invitation for the Society of Typographic Arts",
+          "by": "Morton Goldsholl, 1948 · Chicago Design Archive",
+          "k": "print",
+          "img": "refs/goldsholl-sta-invitation-1948.jpg",
+          "src": "https://chicagodesignarchive.org/project/6b-14",
+          "round": 2,
+          "more": [
+            {
+              "t": "All Goldsholl",
+              "url": "https://chicagodesignarchive.org/designer/morton-goldsholl"
+            }
+          ]
+        },
         {
           "t": "Scenes from a 1960s office party",
           "by": "Go Retro! (photographer uncredited)",
@@ -512,6 +1207,43 @@
           "img": "https://images.unsplash.com/photo-1641985896690-bfe3fa097bf0?w=900&q=70&auto=format&fit=crop",
           "src": "https://unsplash.com/photos/a-close-up-of-an-old-fashioned-typewriter-oa7O8TktV4A"
         }
+      ],
+      "leads": [
+        {
+          "t": "Typewriter print collection",
+          "url": "https://archive.org/details/wicharytypewriter",
+          "why": "Brochures, type samples and manuals."
+        },
+        {
+          "t": "CIA office memos",
+          "url": "https://archive.org/search?query=CIA+Reading+Room+parking+memorandum",
+          "why": "Real memos with stamps and blacked-out names."
+        },
+        {
+          "t": "Office Etiquette, 1950 film",
+          "url": "https://archive.org/details/OfficeEt1950",
+          "why": "Marked public domain at its source."
+        },
+        {
+          "t": "How to Make Rubber Stamps for Profit, 1891",
+          "url": "https://archive.org/details/how-to-make-rubber-stamps-for-profit",
+          "why": "Stamp reference."
+        },
+        {
+          "t": "All Goldsholl work",
+          "url": "https://chicagodesignarchive.org/designer/morton-goldsholl",
+          "why": "By the designer of your main-guide label."
+        },
+        {
+          "t": "Goldsholl studio exhibition",
+          "url": "https://www.blockmuseum.northwestern.edu/exhibitions/2018/up-is-down-mid-century-experiments-in-advertising-and-film-at-the-goldsholl-studio.html",
+          "why": "Block Museum, Northwestern."
+        },
+        {
+          "t": "Typewriter art",
+          "url": "https://www.themarginalian.org/2014/05/23/typewriter-art-laurence-king/",
+          "why": "Pictures made from typed letters."
+        }
       ]
     }
   ],
@@ -600,6 +1332,15 @@ figure.pin.dead img { display: none; }
 figure.pin.dead a::before { content: "Image didn't load — open source"; display: grid; place-items: center; min-height: 120px; padding: 30px 14px 10px; color: var(--dull); font-size: 13px; text-align: center; }
 figure.pin a:hover .t { color: var(--leaf); }
 
+figure.pin .new { position: absolute; top: 8px; right: 8px; background: var(--vermilion); color: #17191c; padding: 5px 8px; font: 600 10.5px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; }
+figure.pin .more { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 12px 12px; font-size: 12.5px; }
+figure.pin .more a, .leads a { color: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
+.leads { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--seam); background: var(--panel); }
+.leads h3 { margin: 0 0 12px; font: 600 20px/1.15 var(--f-label); }
+.leads ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 24px; }
+.leads li { display: grid; gap: 2px; font-size: 14px; }
+.leads li span { color: var(--dull); font-size: 13px; }
+
 /* Websites: link cards in the lossless-toolkit ToolCard shape (OG image, title, host, summary, tags). */
 .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 article.site { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--seam); }
@@ -687,9 +1428,20 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--seam);
       a.appendChild(img);
       var cap = el('figcaption'); cap.appendChild(el('span', 't', it.t)); cap.appendChild(el('span', 'by', it.by)); a.appendChild(cap);
       f.appendChild(a); f.appendChild(el('span', 'k', it.k));
+      if (it.round === 2) f.appendChild(el('span', 'new', 'new'));
+      if (it.more && it.more.length) {
+        var mo = el('div', 'more');
+        it.more.forEach(function (x) { var l = el('a', '', x.t); l.href = x.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; mo.appendChild(l); });
+        f.appendChild(mo);
+      }
       wall.appendChild(f);
     });
     s.appendChild(wall);
+    if (c.leads && c.leads.length) {
+      var ld = el('div', 'leads'), lu = el('ul'); ld.appendChild(el('h3', '', 'Look further'));
+      c.leads.forEach(function (x) { var li = el('li'), l = el('a', '', x.t); l.href = x.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; li.appendChild(l); li.appendChild(el('span', '', x.why)); lu.appendChild(li); });
+      ld.appendChild(lu); s.appendChild(ld);
+    }
     board.appendChild(s);
   });
 
