@@ -1,0 +1,77 @@
+---
+// @spike lid-up: refactor into components once approved
+// Copied with the lid open: solid scuffed toner, slab titles, buff report stock.
+import BaseThemeLayout from '../../layouts/BaseThemeLayout.astro';
+import ModeToggle from '../../components/ui/ModeToggle.astro';
+import { BRAND, DEFINITION, CURVE, PEOPLE, CONNECT, DISCLAIMER } from '../../lib/site';
+import { getSpine } from '../../lib/spine';
+import { curvePath } from '../../lib/curve';
+const { scaleup, trust, why, coalition, voices, reading } = await getSpine('lid-up');
+const c = curvePath(1000, 560, 30);
+const S = scaleup.Body, T = trust.Body, W = why.Body, Co = coalition.Body;
+---
+<BaseThemeLayout title="Mandatory Ventures: Lid Up" description={`${BRAND.hero} ${BRAND.subhead}`} theme="lid-up" mode="light">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ultra&display=swap" />
+  <div class="lu">
+    <header class="lu-hero lu-black">
+      <nav class="lu-top"><a href="/">directions</a><span>{BRAND.name}</span><ModeToggle /></nav>
+      <h1>{BRAND.hero}</h1>
+      <div class="lu-slip"><p>{BRAND.subhead}</p><p><b>{DEFINITION.word}</b> <i>{DEFINITION.part}</i> {DEFINITION.sense}</p></div>
+    </header>
+    <main id="main">
+      <section class="lu-page">
+        <h2>{scaleup.data.title}</h2>
+        <div class="lu-copy"><p class="lu-lead">{scaleup.data.lead}</p><S /><p class="lu-note">{scaleup.data.editor_note}</p></div>
+      </section>
+      <figure class="lu-black lu-curve">
+        <svg viewBox="0 0 1000 560" role="img" aria-label="A slow start, then a steep climb.">
+          <path d={`${c.d} L970 530 L30 530 Z`} fill="var(--lid-ink)" class="ink-marker" />
+          {CURVE.points.map((p) => <circle cx={c.px(p.at)} cy={c.py(p.at)} r="11" fill="var(--lid-red)" stroke="var(--lid)" stroke-width="5" />)}
+        </svg>
+        <ol>{CURVE.points.map((p) => <li>{p.label}</li>)}</ol>
+      </figure>
+      <section class="lu-voices">
+        {voices.map(({ data, Body }, i) => <div class={i ? 'lu-black' : 'lu-page1'}><h2>{data.takeaway}</h2><p class="lu-lead">{data.audience}. {data.who}</p><Body /></div>)}
+      </section>
+      <section class="lu-page lu-rev">
+        <h2>{trust.data.title}</h2>
+        <div class="lu-copy"><p class="lu-lead">{trust.data.lead}</p><T />{PEOPLE.map((p) => <p><b>{p.name}.</b> {p.role}</p>)}<p class="lu-note">{trust.data.editor_note}</p></div>
+      </section>
+      <section class="lu-black lu-band"><h2>{why.data.title}</h2><div class="lu-copy"><W /><p class="lu-note">{why.data.editor_note}</p></div></section>
+      <section class="lu-page">
+        <h2>{coalition.data.title}</h2>
+        <div class="lu-copy"><p class="lu-lead">{coalition.data.lead}</p><Co /></div>
+      </section>
+    </main>
+    <footer class="lu-black lu-end">
+      <p class="lu-off">{BRAND.sign_off}</p>
+      <div class="lu-foot"><span>{DISCLAIMER}</span>{reading && <a href={reading.href}>Mandatory Reading</a>}{CONNECT.map((l) => <a href={l.href}>{l.label} {l.handle}</a>)}</div>
+    </footer>
+  </div>
+</BaseThemeLayout>
+<style is:global>
+  .lu { font: 400 clamp(1rem, 1.15vw, 1.18rem)/1.5 var(--font-body); color: var(--color-text); position: relative; overflow: hidden; }
+  .lu h1, .lu h2, .lu-off { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.055em; margin: 0; }
+  .lu h1 { font-size: clamp(2.5rem, 8.8vw, 11rem); line-height: 1.02; }
+  .lu h2 { font-size: clamp(2.1rem, 5.6vw, 6.4rem); line-height: 1; }
+  .lu { --slip-ink: var(--color-text); }
+  .lu-black { position: relative; isolation: isolate; background: var(--lid); color: var(--lid-ink); --color-text: var(--lid-ink); --color-border: var(--lid-ink); --color-editor-red: var(--lid-red); --color-primary: var(--lid-ink); }
+  .lu-black::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lid-ink); -webkit-mask: url(/textures/scuff.webp) 0 0/1400px; mask: url(/textures/scuff.webp) 0 0/1400px; opacity: .4; pointer-events: none; }
+  .lu-page, .lu-page1 { position: relative; isolation: isolate; background: var(--color-background); }
+  .lu-page::after, .lu-page1::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-text); -webkit-mask: url(/textures/toner-3.webp) 0 0/1400px; mask: url(/textures/toner-3.webp) 0 0/1400px; opacity: .28; pointer-events: none; }
+  .lu-hero { min-height: min(100svh, 70rem); padding: 1.2rem var(--page-gutter) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .lu-top { display: flex; justify-content: space-between; align-items: center; } .lu a { color: inherit; text-underline-offset: .25em; }
+  /* the one sheet on the glass */
+  .lu-slip { background: var(--color-background); color: var(--slip-ink); align-self: flex-end; width: min(100%, 46rem); margin-right: calc(var(--page-gutter) * -1); padding: 1.6rem var(--page-gutter) 1.8rem 1.8rem; transform: rotate(-1.2deg) translateY(.8rem); display: grid; gap: .5rem; }
+  .lu-slip p { margin: 0; } .lu-slip p:first-child { font-weight: 700; font-size: 1.55em; line-height: 1.15; }
+  .lu-page, .lu-band { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 5vw, 6rem); padding: clamp(3.5rem, 9vw, 10rem) var(--page-gutter); align-items: start; }
+  .lu-rev { grid-template-columns: 1fr 1.45fr; } .lu-rev h2 { order: 2; }
+  .lu p { margin: 0 0 1.2em; max-width: 50ch; } .lu .lu-lead { font-weight: 700; font-size: 1.2em; line-height: 1.3; }
+  .lu .lu-note { color: var(--color-editor-red); font: 400 1.9em/1 var(--font-hand); transform: rotate(-2deg); transform-origin: left; margin-top: 1em; }
+  .lu-curve { margin: 0; padding: clamp(2rem, 6vw, 6rem) var(--page-gutter); } .lu-curve svg { width: 100%; max-height: 68vh; display: block; }
+  .lu-curve ol { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font: 400 clamp(1.2rem, 2.3vw, 2.4rem)/1 var(--font-display); letter-spacing: -.03em; } .lu-curve li:last-child { color: var(--lid-red); }
+  .lu-voices { display: grid; grid-template-columns: 1fr 1fr; } .lu-voices > div { padding: clamp(3rem, 7vw, 8rem) var(--page-gutter); } .lu-voices h2 { font-size: clamp(1.9rem, 3.5vw, 4rem); margin-bottom: .6em; }
+  .lu-end { padding: clamp(4rem, 12vw, 12rem) var(--page-gutter) 2rem; } .lu .lu-off { font-size: clamp(2.6rem, 11vw, 14rem); line-height: .95; max-width: none; margin-bottom: 3rem; }
+  .lu-foot { display: flex; flex-wrap: wrap; gap: .6rem 2.5rem; font-weight: 700; } .lu-foot span { margin-right: auto; }
+  @media (max-width: 760px) { .lu-page, .lu-band, .lu-voices, .lu-curve ol { grid-template-columns: 1fr; } .lu-rev h2 { order: 0; } }
+</style>

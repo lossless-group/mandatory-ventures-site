@@ -1,0 +1,35 @@
+/* DIRECTION `lid-up`. Tier 2 tokens. @spike: refactor once approved. */
+[data-theme="lid-up"] {
+  --font-display: var(--font__ultra);
+  --font-body: var(--font__courier-prime); --font-data: var(--font__courier-prime); --font-eyebrow: var(--font__courier-prime);
+  --font-hand: var(--font__nanum-pen); --font-lockup: var(--font__ultra);
+  --radius-control: 0; --page-measure: 88rem; --page-gutter: clamp(1.1rem, 4vw, 4rem);
+  --fx-rough-scale: 1; --fx-misregister: 0px; --fx-grain-opacity: 0;
+}
+[data-theme="lid-up"][data-mode="light"] {
+  --color-background: var(--color__report-buff); --color-surface: var(--color__report-buff); --color-surface-raised: #E6E0D1;
+  --color-text: var(--color__toner); --color-text-muted: color-mix(in srgb, var(--color__toner) 84%, var(--color__report-buff)); --color-text-faint: color-mix(in srgb, var(--color__toner) 70%, var(--color__report-buff));
+  --color-primary: var(--color__pen-blue); --color-primary-soft: color-mix(in srgb, var(--color__pen-blue) 16%, var(--color__report-buff)); --color-accent: var(--color__fusion-red);
+  --color-pen-blue: var(--color__pen-blue); --color-marker-blue: var(--color__pen-blue); --color-editor-red: var(--color__fusion-red);
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, var(--color__toner) 30%, var(--color__report-buff)); --color-rule: var(--color__toner); --color-grid: color-mix(in srgb, var(--color__toner) 14%, var(--color__report-buff));
+  --lid: var(--color__toner); --lid-ink: var(--color__copier-white); --lid-red: var(--color__red-lit);
+}
+[data-theme="lid-up"][data-mode="dark"] {
+  --color-background: #1B1A18; --color-surface: #1B1A18; --color-surface-raised: #262421;
+  --color-text: var(--color__copier-white); --color-text-muted: color-mix(in srgb, var(--color__copier-white) 84%, #1B1A18); --color-text-faint: color-mix(in srgb, var(--color__copier-white) 70%, #1B1A18);
+  --color-primary: var(--color__blue-lit); --color-primary-soft: color-mix(in srgb, var(--color__blue-lit) 16%, #1B1A18); --color-accent: #FF5A50;
+  --color-pen-blue: var(--color__blue-lit); --color-marker-blue: var(--color__blue-lit); --color-editor-red: #FF5A50;
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, var(--color__copier-white) 30%, #1B1A18); --color-rule: var(--color__copier-white); --color-grid: color-mix(in srgb, var(--color__copier-white) 14%, #1B1A18);
+  --lid: var(--color__report-buff); --lid-ink: var(--color__toner); --lid-red: var(--color__fusion-red);
+}
+[data-theme="lid-up"][data-mode="vibrant"] {
+  --color-background: #0E1638; --color-surface: #0E1638; --color-surface-raised: #17225A;
+  --color-text: var(--color__cream-lit); --color-text-muted: color-mix(in srgb, var(--color__cream-lit) 84%, #0E1638); --color-text-faint: color-mix(in srgb, var(--color__cream-lit) 70%, #0E1638);
+  --color-primary: #A9BCFF; --color-primary-soft: color-mix(in srgb, #A9BCFF 16%, #0E1638); --color-accent: #FF8A80;
+  --color-pen-blue: #A9BCFF; --color-marker-blue: #A9BCFF; --color-editor-red: #FF8A80;
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, var(--color__cream-lit) 30%, #0E1638); --color-rule: var(--color__cream-lit); --color-grid: color-mix(in srgb, var(--color__cream-lit) 14%, #0E1638);
+  --lid: #B8030D; --lid-ink: #FFF3DA; --lid-red: #FFF3DA;
+}

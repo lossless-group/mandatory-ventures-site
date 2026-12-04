@@ -7,6 +7,9 @@
 @import "./themes/report.css";
 @import "./themes/paste-up.css";
 @import "./themes/broadsheet.css";
+@import "./themes/stacks.css";
+@import "./themes/overcopied.css";
+@import "./themes/lid-up.css";
 
 /* ============================================================================
  * TIER 1 — NAMED TOKENS. Raw values only, BEM-ish `__` separator.
@@ -27,6 +30,10 @@
   --color__paper-bone:       #F5EFE2;
   --color__paper-shadow:     #E2D6BC;  /* the darker paper of a fold or a second sheet */
   --color__atomic-sage:      #A8B5A3;  /* Atoms for Peace ground */
+
+  --color__copier-white:     #F1F3F1;  /* the 2020-21 decks' cool copier paper */
+  --color__report-buff:      #D9D2C0;  /* report stock */
+  --color__toner:            #131211;
 
   /* -- Inks: what carries the content -- */
   --color__typewriter-black: #1E1C1A;  /* ribbon black, never pure #000 */
@@ -72,6 +79,9 @@
   /* Broadsheet's editorial set (direction-loaded, see components/broadsheet/Fonts). */
   --font__fraunces:          'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font__newsreader:        'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  /* Bold-title spikes (direction-loaded). Big Caslon itself is macOS-only. */
+  --font__caslon-fat:        'Libre Caslon Condensed', 'Big Caslon', 'Libre Caslon Text', serif;
+  --font__ultra:             'Ultra', 'Rockwell Extra Bold', serif;
   --font__plex-mono:         'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 

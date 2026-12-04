@@ -1,0 +1,35 @@
+/* DIRECTION `overcopied`. Tier 2 tokens. @spike: refactor once approved. */
+[data-theme="overcopied"] {
+  --font-display: var(--font__courier-prime);
+  --font-body: var(--font__courier-prime); --font-data: var(--font__courier-prime); --font-eyebrow: var(--font__courier-prime);
+  --font-hand: var(--font__nanum-pen); --font-lockup: var(--font__courier-prime);
+  --radius-control: 0; --page-measure: 88rem; --page-gutter: clamp(1.1rem, 4vw, 4rem);
+  --fx-rough-scale: 1; --fx-misregister: 0px; --fx-grain-opacity: 0;
+}
+[data-theme="overcopied"][data-mode="light"] {
+  --color-background: var(--color__copier-white); --color-surface: var(--color__copier-white); --color-surface-raised: #fff;
+  --color-text: var(--color__toner); --color-text-muted: color-mix(in srgb, var(--color__toner) 84%, var(--color__copier-white)); --color-text-faint: color-mix(in srgb, var(--color__toner) 70%, var(--color__copier-white));
+  --color-primary: var(--color__pen-blue); --color-primary-soft: color-mix(in srgb, var(--color__pen-blue) 16%, var(--color__copier-white)); --color-accent: var(--color__fusion-red);
+  --color-pen-blue: var(--color__pen-blue); --color-marker-blue: var(--color__pen-blue); --color-editor-red: var(--color__fusion-red);
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, var(--color__toner) 30%, var(--color__copier-white)); --color-rule: var(--color__toner); --color-grid: color-mix(in srgb, var(--color__toner) 14%, var(--color__copier-white));
+  --fx-toner: 1;
+}
+[data-theme="overcopied"][data-mode="dark"] {
+  --color-background: var(--color__toner); --color-surface: var(--color__toner); --color-surface-raised: #1E1D1C;
+  --color-text: var(--color__copier-white); --color-text-muted: color-mix(in srgb, var(--color__copier-white) 84%, var(--color__toner)); --color-text-faint: color-mix(in srgb, var(--color__copier-white) 70%, var(--color__toner));
+  --color-primary: var(--color__blue-lit); --color-primary-soft: color-mix(in srgb, var(--color__blue-lit) 16%, var(--color__toner)); --color-accent: #FF5A50;
+  --color-pen-blue: var(--color__blue-lit); --color-marker-blue: var(--color__blue-lit); --color-editor-red: #FF5A50;
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, var(--color__copier-white) 30%, var(--color__toner)); --color-rule: var(--color__copier-white); --color-grid: color-mix(in srgb, var(--color__copier-white) 14%, var(--color__toner));
+  --fx-toner: .75;
+}
+[data-theme="overcopied"][data-mode="vibrant"] {
+  --color-background: #0F2F86; --color-surface: #0F2F86; --color-surface-raised: #1A3FA6;
+  --color-text: #EAF1FF; --color-text-muted: color-mix(in srgb, #EAF1FF 84%, #0F2F86); --color-text-faint: color-mix(in srgb, #EAF1FF 70%, #0F2F86);
+  --color-primary: #BFD0FF; --color-primary-soft: color-mix(in srgb, #BFD0FF 16%, #0F2F86); --color-accent: #FF8A80;
+  --color-pen-blue: #BFD0FF; --color-marker-blue: #BFD0FF; --color-editor-red: #FF8A80;
+  --color-band-1: var(--color__deep-slate); --color-band-2: var(--color__mauve-grey); --color-band-3: var(--color__sage-band); --color-band-4: var(--color__teal-band);
+  --color-border: color-mix(in srgb, #EAF1FF 30%, #0F2F86); --color-rule: #EAF1FF; --color-grid: color-mix(in srgb, #EAF1FF 14%, #0F2F86);
+  --fx-toner: .75;
+}

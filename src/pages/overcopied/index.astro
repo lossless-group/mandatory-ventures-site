@@ -1,0 +1,101 @@
+---
+// @spike overcopied: refactor into components once approved
+// The 2020-21 decks, louder. Over-inked Courier; each section is one more
+// generation of copying (toner-1..4), so the dirt builds as you scroll.
+import BaseThemeLayout from '../../layouts/BaseThemeLayout.astro';
+import ModeToggle from '../../components/ui/ModeToggle.astro';
+import { BRAND, DEFINITION, CURVE, PEOPLE, CONNECT, DISCLAIMER } from '../../lib/site';
+import { getSpine } from '../../lib/spine';
+import { curvePath } from '../../lib/curve';
+const { scaleup, trust, why, coalition, voices, reading } = await getSpine('overcopied');
+const c = curvePath(1000, 520);
+const S = scaleup.Body, T = trust.Body, W = why.Body, Co = coalition.Body;
+const [pre, post] = BRAND.hero.split('most important');
+---
+<BaseThemeLayout title="Mandatory Ventures: Overcopied" description={`${BRAND.hero} ${BRAND.subhead}`} theme="overcopied" mode="light">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    {[1.5, 3, 5, 7].map((s, i) => (
+      <filter id={`gen-${i + 1}`} x="-2%" y="-5%" width="104%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency={0.5 - i * 0.07} numOctaves="2" seed={i + 2} result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale={s} result="d" />
+        <feGaussianBlur in="d" stdDeviation={0.5 + i * 0.15} result="b" />
+        <feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="9" intercept="-3.4" /></feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed={i + 20} />
+        <feColorMatrix values={`0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 ${11.9 - i * 0.5}`} result="holes" />
+        <feComposite in="t" in2="holes" operator="in" />
+      </filter>
+    ))}
+  </defs></svg>
+  <div class="oc">
+    <header class="oc-sheet g1 oc-hero">
+      <nav class="oc-top"><a href="/">directions</a><span>{BRAND.name}</span><ModeToggle /></nav>
+      <h1>{pre}<span class="oc-mark">most important</span>{post}</h1>
+      <div class="oc-under"><p>{BRAND.subhead}</p><p><b>{DEFINITION.word}</b><br />-{DEFINITION.sense}</p></div>
+    </header>
+    <main id="main">
+      <section class="oc-sheet g1">
+        <h2>{scaleup.data.title}</h2>
+        <div class="oc-cols"><p class="oc-lead">{scaleup.data.lead}</p><div><S /></div></div>
+        <figure class="oc-curve">
+          <svg viewBox="0 0 1000 520" role="img" aria-label="A slow start, then a steep climb.">
+            <path d={c.d} fill="none" stroke="var(--color-text)" stroke-width="13" stroke-linecap="round" class="ink-marker" />
+            <path d="M940 78 978 20 990 88" fill="none" stroke="var(--color-text)" stroke-width="13" stroke-linecap="round" class="ink-marker" />
+            <path d={`M${c.px(.14)-16} ${c.py(.14)-16}l32 32m0-32l-32 32`} stroke="var(--color-editor-red)" stroke-width="9" class="ink-marker" />
+            <path d={`M${c.px(.14)} 250V${c.py(.14) - 30}`} stroke="var(--color-editor-red)" stroke-width="5" />
+          </svg>
+          {CURVE.points.map((p, i) => <figcaption class={`oc-p${i}`}>{p.label}</figcaption>)}
+        </figure>
+        <p class="oc-note">{scaleup.data.editor_note}</p>
+      </section>
+      <section class="oc-sheet g2 oc-voices">
+        {voices.map(({ data, Body }) => <div><h2>{data.takeaway}</h2><p class="oc-lead">{data.audience}.</p><p>{data.who}</p><Body /></div>)}
+      </section>
+      <section class="oc-sheet g3">
+        <h2>{trust.data.title}</h2>
+        <div class="oc-cols"><p class="oc-lead">{trust.data.lead}</p><div><T />{PEOPLE.map((p) => <p><b>{p.name}.</b> {p.role}</p>)}</div></div>
+        <p class="oc-note">{trust.data.editor_note}</p>
+      </section>
+      <section class="oc-sheet g3 oc-tilt">
+        <h2>{why.data.title}</h2>
+        <div class="oc-cols"><p class="oc-note">{why.data.editor_note}</p><div><W /></div></div>
+      </section>
+      <section class="oc-sheet g4">
+        <h2>{coalition.data.title}</h2>
+        <div class="oc-cols"><p class="oc-lead">{coalition.data.lead}</p><div><Co /></div></div>
+      </section>
+    </main>
+    <footer class="oc-sheet g4 oc-end">
+      <p class="oc-off">{BRAND.sign_off}</p>
+      <div class="oc-foot"><span>{DISCLAIMER}</span>{reading && <a href={reading.href}>Mandatory Reading</a>}{CONNECT.map((l) => <a href={l.href}>{l.label} {l.handle}</a>)}</div>
+    </footer>
+  </div>
+</BaseThemeLayout>
+<style is:global>
+  .oc { font: 400 clamp(1rem, 1.2vw, 1.2rem)/1.5 var(--font-body); color: var(--color-text); overflow: hidden; }
+  .oc-sheet { position: relative; padding: clamp(3rem, 8vw, 8rem) var(--page-gutter) clamp(3rem, 8vw, 8rem) clamp(2.4rem, 8vw, 9rem); border-bottom: 2px solid var(--color-border); isolation: isolate; }
+  /* the decks' thin rule down the left of every page */
+  .oc-sheet::before { content: ""; position: absolute; left: clamp(1rem, 4vw, 4rem); top: 2.2rem; bottom: 0; border-left: 2px solid var(--color-text); opacity: .75; }
+  .oc-sheet::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-text); opacity: var(--fx-toner); -webkit-mask: var(--t) 0 0/1400px; mask: var(--t) 0 0/1400px; pointer-events: none; }
+  .g1 { --t: url(/textures/toner-2.webp); } .g2 { --t: url(/textures/toner-3.webp); } .g3 { --t: url(/textures/toner-3.webp); } .g4 { --t: url(/textures/toner-4.webp); }
+  .oc-hero::after, .oc-end::after { -webkit-mask: url(/textures/smear.webp) 112% 30%/58rem no-repeat, var(--t) 0 0/1400px; mask: url(/textures/smear.webp) 112% 30%/58rem no-repeat, var(--t) 0 0/1400px; }
+  .g4::after { opacity: calc(var(--fx-toner) * .55); } .g3::after { opacity: calc(var(--fx-toner) * .7); }
+  .oc h1, .oc h2, .oc-off { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.085em; margin: 0; text-wrap: balance; paint-order: stroke fill; -webkit-text-stroke: 0.052em var(--color-text); }
+  .oc h1 { font-size: clamp(2.9rem, 10.4vw, 13.5rem); line-height: 0.95; text-wrap: wrap; }
+  .oc h2 { font-size: clamp(2.2rem, 6.4vw, 7.5rem); line-height: 1; max-width: 17ch; }
+  .g1 h1, .g1 h2 { filter: url(#gen-1); } .g2 h2 { filter: url(#gen-2); } .g3 h2 { filter: url(#gen-3); } .g4 h2, .oc-off { filter: url(#gen-4); }
+  .oc-hero { min-height: min(100svh, 70rem); padding-top: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .oc-top { display: flex; justify-content: space-between; align-items: center; } .oc a { color: inherit; text-underline-offset: .25em; } .oc a:hover { color: var(--color-editor-red); }
+  .oc-mark { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 20' preserveAspectRatio='none'><path d='M3 13C90 4 180 7 290 8S520 3 596 9C480 9 300 14 130 17' fill='none' stroke='%23D0040F' stroke-width='5' stroke-linecap='round'/></svg>") 0 97%/100% .1em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .06em; }
+  .oc-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 4rem; font-size: 1.2em; } .oc-under p { margin: 0; font-weight: 700; }
+  .oc-cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(1.5rem, 5vw, 6rem); margin-top: clamp(2rem, 4vw, 4rem); max-width: 76rem; }
+  .oc p { margin: 0 0 1.2em; max-width: 52ch; } .oc .oc-lead { font-weight: 700; font-size: 1.25em; line-height: 1.3; }
+  .oc .oc-note { color: var(--color-editor-red); font: 400 2em/1 var(--font-hand); transform: rotate(-2deg); }
+  .oc-curve { position: relative; margin: clamp(2rem, 5vw, 5rem) 0 2rem; max-width: 70rem; } .oc-curve svg { width: 100%; display: block; }
+  .oc-curve figcaption { position: absolute; font-weight: 700; line-height: 1.15; font-size: 1.15em; max-width: 15ch; } .oc-p0 { left: 9%; top: 36%; color: var(--color-editor-red); } .oc-p1 { left: 44%; top: 52%; } .oc-p2 { left: 62%; top: 14%; }
+  .oc-voices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); } .oc-voices h2 { font-size: clamp(2rem, 3.7vw, 4.2rem); margin-bottom: .7em; letter-spacing: -.075em; }
+  .oc-tilt { background: var(--color-surface-raised); transform: rotate(.55deg) scale(1.02); box-shadow: 0 -1.1rem 0 var(--color-text), 0 1.1rem 0 var(--color-text); margin: 4rem 0; }
+  .oc .oc-off { font-size: clamp(2.8rem, 12.4vw, 16rem); line-height: .95; max-width: none; margin-bottom: 3rem; }
+  .oc-foot { display: flex; flex-wrap: wrap; gap: .6rem 2.5rem; font-weight: 700; } .oc-foot span { margin-right: auto; }
+  .oc-foot, .g4 .oc-cols > *, .g3 .oc-cols > div { background: var(--color-background); box-shadow: 0 0 1.2rem 1.2rem var(--color-background); } .oc-tilt .oc-cols > div { background: var(--color-surface-raised); box-shadow: 0 0 1.2rem 1.2rem var(--color-surface-raised); }
+  @media (max-width: 760px) { .oc :is(h1, h2, .oc-off) { filter: none !important; -webkit-text-stroke-width: .03em; } .oc-cols, .oc-voices { grid-template-columns: 1fr; } .oc-curve figcaption { position: static; max-width: none; margin-top: .6rem; } }
+</style>

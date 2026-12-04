@@ -1,6 +1,6 @@
 ---
-/* The chooser. Internal: four directions over one content spine. When one is
- * picked it is promoted to `/` and the other two are deleted (their route,
+/* The chooser. Internal: seven directions over one content spine. When one is
+ * picked it is promoted to `/` and the others are deleted (their route,
  * component folder and theme file). */
 import BaseThemeLayout from '../layouts/BaseThemeLayout.astro';
 import ModeToggle from '../components/ui/ModeToggle.astro';
@@ -35,6 +35,24 @@ const directions = [
     blurb:
       'Ported from the AI Camp spike: a nameplate, a poster-size headline with an italic second line, numbered sections under ink rules, pull quotes, a masthead roster, a colophon. Ink on newsprint, one blue.',
   },
+  {
+    slug: 'stacks',
+    name: 'Stacks',
+    stance: 'Fat Caslon, library paper',
+    blurb: 'A bound report left on a library shelf: scanned pages with brown age spots, a shadow down the spine, and a title in heavy condensed Caslon.',
+  },
+  {
+    slug: 'overcopied',
+    name: 'Overcopied',
+    stance: 'Huge Courier, copier dots',
+    blurb: 'The old decks, louder: over-inked Courier on cool copier paper, red marker underlines. Each section is a copy of the one before, so the dirt builds up.',
+  },
+  {
+    slug: 'lid-up',
+    name: 'Lid Up',
+    stance: 'Slab type, solid toner',
+    blurb: 'Copied with the lid open: solid scuffed black, the heaviest typewriter slab we could find, and buff report paper between.',
+  },
 ];
 ---
 
@@ -51,7 +69,7 @@ const directions = [
 
   <main class="chooser" id="main">
     <p class="eyebrow">Internal &middot; not the homepage</p>
-    <h1>four ways to print <em>the same page.</em></h1>
+    <h1>seven ways to print <em>the same page.</em></h1>
     <p class="lede">
       Every direction reads the same narrative, the same four sections, the same
       two voices and the same disclaimer. Only the form changes. Each one also

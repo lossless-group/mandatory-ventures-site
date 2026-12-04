@@ -1,0 +1,92 @@
+---
+// @spike stacks: refactor into components once approved
+// A bound corporate report off a library shelf. Fat condensed Caslon over
+// Courier, on real scanned paper (public/textures, see README there).
+import BaseThemeLayout from '../../layouts/BaseThemeLayout.astro';
+import ModeToggle from '../../components/ui/ModeToggle.astro';
+import { BRAND, DEFINITION, CURVE, PEOPLE, CONNECT, DISCLAIMER } from '../../lib/site';
+import { getSpine } from '../../lib/spine';
+import { curvePath } from '../../lib/curve';
+const { scaleup, trust, why, coalition, voices, reading } = await getSpine('stacks');
+const c = curvePath(900, 440);
+const S = scaleup.Body, T = trust.Body, W = why.Body, Co = coalition.Body;
+---
+<BaseThemeLayout title="Mandatory Ventures: Stacks" description={`${BRAND.hero} ${BRAND.subhead}`} theme="stacks" mode="light">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,700;1,700&display=swap" />
+  <div class="st">
+    <header class="st-cover">
+      <nav class="st-top"><a href="/">directions</a><span class="st-name">{BRAND.name}</span><ModeToggle /></nav>
+      <h1>{BRAND.hero}</h1>
+      <div class="st-under">
+        <p class="st-sub">{BRAND.subhead}</p>
+        <p class="st-def"><b>{DEFINITION.word}</b> <i>{DEFINITION.part}</i><br />{DEFINITION.sense}</p>
+        {reading && <a class="st-stamp" href={reading.href}><span>Mandatory Reading</span><b>{reading.title}</b></a>}
+      </div>
+    </header>
+    <main id="main">
+      <section class="st-spread">
+        <div class="st-l"><h2>{scaleup.data.title}</h2></div>
+        <div class="st-r"><p class="st-lead">{scaleup.data.lead}</p><S /><p class="st-note">{scaleup.data.editor_note}</p></div>
+      </section>
+      <figure class="st-curve">
+        <svg viewBox="0 0 900 440" role="img" aria-label="A slow start, then a steep climb.">
+          <path d="M24 8V416H892" fill="none" stroke="var(--color-text)" stroke-width="2" class="ink-typewriter" />
+          <path d={c.d} fill="none" stroke="var(--color-marker-blue)" stroke-width="11" stroke-linecap="round" class="ink-marker" />
+          {CURVE.points.map((p) => <circle cx={c.px(p.at)} cy={c.py(p.at)} r="9" fill="var(--color-background)" stroke="var(--color-text)" stroke-width="4" />)}
+        </svg>
+        <ol>{CURVE.points.map((p) => <li>{p.label}</li>)}</ol>
+      </figure>
+      <section class="st-spread st-voices">
+        {voices.map(({ data, Body }, i) => (
+          <div class={i ? 'st-r' : 'st-l'}><h2>{data.takeaway}</h2><p class="st-lead">{data.audience}. {data.who}</p><Body /></div>
+        ))}
+      </section>
+      <section class="st-spread st-flip">
+        <div class="st-l"><p class="st-lead">{trust.data.lead}</p><T />{PEOPLE.map((p) => <p class="st-person"><b>{p.name}</b><br />{p.role}</p>)}<p class="st-note">{trust.data.editor_note}</p></div>
+        <div class="st-r"><h2>{trust.data.title}</h2></div>
+      </section>
+      <section class="st-spread">
+        <div class="st-l"><h2>{why.data.title}</h2></div>
+        <div class="st-r"><W /><p class="st-note">{why.data.editor_note}</p></div>
+      </section>
+      <section class="st-spread st-flip">
+        <div class="st-l"><p class="st-lead">{coalition.data.lead}</p><Co /></div>
+        <div class="st-r"><h2>{coalition.data.title}</h2></div>
+      </section>
+    </main>
+    <footer class="st-cover st-back">
+      <p class="st-off">{BRAND.sign_off}</p>
+      <div class="st-foot"><span>{DISCLAIMER}</span>{CONNECT.map((l) => <a href={l.href}>{l.label} {l.handle}</a>)}</div>
+    </footer>
+  </div>
+</BaseThemeLayout>
+<style is:global>
+  .st { font: 400 clamp(1rem, 1.15vw, 1.18rem)/1.55 var(--font-body); color: var(--color-text); }
+  .st h1, .st h2, .st-off { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.045em; margin: 0; text-wrap: balance; }
+  .st h1, .st-off { font-size: clamp(3.7rem, 10.9vw, 13.5rem); line-height: 0.93; -webkit-text-stroke: 0.012em currentColor; }
+  .st h2 { font-size: clamp(3rem, 7.4vw, 8.4rem); line-height: 0.92; }
+  .st-cover, .st-spread > div, .st-curve { background: var(--fx-paper-tint) url(/textures/fox-light.jpg) center/cover; background-blend-mode: multiply; }
+  .st-cover { min-height: min(100svh, 70rem); padding: 1.25rem var(--page-gutter) clamp(1.5rem, 4vw, 3.5rem); display: flex; flex-direction: column; background-image: url(/textures/fox-heavy.jpg); box-shadow: inset 0 0 14vw rgb(90 55 10 / .28), inset 5vw 0 5vw -3vw rgb(30 15 0 / .35); }
+  .st-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; padding-bottom: 2rem; }
+  .st a { color: inherit; text-underline-offset: 0.25em; } .st a:hover { color: var(--color-editor-red); }
+  .st-under { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 1.5rem 3rem; align-items: end; margin-top: clamp(2rem, 4vw, 4rem); }
+  .st-under p { margin: 0; } .st-sub { font-size: clamp(1.15rem, 2vw, 1.9rem); font-weight: 700; line-height: 1.2; max-width: 18ch; }
+  .st .st-stamp { color: var(--color-editor-red); border: 3px solid; padding: 0.7rem 1rem; transform: rotate(-4deg); text-decoration: none; filter: url(#ink-typewriter); display: grid; mix-blend-mode: multiply; }
+  html.dark .st .st-stamp { mix-blend-mode: normal; }
+  .st-spread { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgb(40 25 5 / .35); }
+  .st-spread > div { padding: clamp(3rem, 7vw, 8rem) var(--page-gutter); min-height: min(72svh, 48rem); }
+  .st-l { box-shadow: inset -5vw 0 5vw -3.4vw rgb(40 22 0 / .42); }
+  .st-r { box-shadow: inset 5vw 0 5vw -3.4vw rgb(40 22 0 / .34); }
+  .st-spread > .st-r { background-image: url(/textures/page-plain.jpg); }
+  .st-flip > .st-l { background-image: url(/textures/page-plain.jpg); } .st-flip > .st-r { background-image: url(/textures/fox-heavy.jpg); }
+  .st-spread p { max-width: 46ch; margin: 0 0 1.2em; } .st-r > p, .st-r > *:not(h2) { margin-left: clamp(0rem, 2vw, 2.5rem); }
+  .st .st-lead { font-weight: 700; font-size: 1.2em; line-height: 1.35; }
+  .st-voices h2 { font-size: clamp(2.4rem, 4.4vw, 4.9rem); margin-bottom: 0.5em !important; } .st-voices .st-r > *{margin-left:0}
+  .st .st-note { color: var(--color-editor-red); font: 400 1.75em/1.05 var(--font-hand); transform: rotate(-2deg); transform-origin: left; margin-top: 1.2em; }
+  .st-curve { margin: 0; padding: clamp(2rem, 6vw, 6rem) var(--page-gutter); border-top: 1px solid rgb(40 25 5 / .35); }
+  .st-curve svg { display: block; width: 100%; max-height: 62vh; }
+  .st-curve ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2rem 0 0; padding: 0; list-style: none; font: 700 clamp(1.4rem, 2.6vw, 2.8rem)/0.95 var(--font-display); letter-spacing: -0.02em; }
+  .st-curve li:last-child { color: var(--color-editor-red); }
+  .st-back { justify-content: flex-end; } .st-foot { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; margin-top: 3rem; } .st-foot span { margin-right: auto; }
+  @media (max-width: 760px) { .st-spread, .st-under, .st-curve ol { grid-template-columns: 1fr; } .st-spread > div { min-height: 0; } .st-flip > .st-r { order: -1; } .st-l, .st-r { box-shadow: inset 8vw 0 6vw -6vw rgb(40 22 0 / .34); } .st-stamp { justify-self: start; } }
+</style>

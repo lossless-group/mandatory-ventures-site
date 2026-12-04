@@ -60,4 +60,7 @@ export const DIRECTIONS = [
   { slug: 'report', name: 'Annual Report', mode: 'light' },
   { slug: 'paste-up', name: 'Paste-Up', mode: 'light' },
   { slug: 'broadsheet', name: 'Broadsheet', mode: 'light' },
+  { slug: 'stacks', name: 'Stacks', mode: 'light' },
+  { slug: 'overcopied', name: 'Overcopied', mode: 'light' },
+  { slug: 'lid-up', name: 'Lid Up', mode: 'light' },
 ] as const;
